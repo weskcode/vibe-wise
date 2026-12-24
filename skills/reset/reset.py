@@ -20,8 +20,7 @@ FRESH = {
     "profile.md": (
         "# Learner Profile\n\nLearning mode: active\nOnboarding: incomplete\n"
         "Onboarding reset: pending\n\n"
-        "Remaining onboarding: Project situation, experience, stack familiarity, "
-        "goals, and preferences.\n"
+        "Remaining onboarding: task, experience, and pace.\n"
     ),
     "progress.md": "# Learning Progress\n\nNo learning events recorded yet.\n",
     "project-map.md": "# Project Map\n\nNot mapped yet. Inspect the current project.\n",

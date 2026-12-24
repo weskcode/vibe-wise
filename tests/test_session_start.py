@@ -178,6 +178,13 @@ class SessionStartTests(unittest.TestCase):
         self.state(mode="paused")
         self.assertIsNone(self.run_hook(source="compact"))
 
+    def test_blocked_guide_has_a_fallback(self):
+        self.state()
+        context = self.context()
+        self.assertIn("If reading the guide is blocked", context)
+        self.assertIn("/vibe-wise-adhd:learn", context)
+        self.assertIn("Write no code until then, unless", context)
+
     def test_incomplete_onboarding_survives_restart(self):
         state = self.state()
         (state / "profile.md").write_text(
@@ -247,6 +254,21 @@ class SessionStartTests(unittest.TestCase):
         (state / "profile.md").unlink()
         (state / "profile.md").symlink_to(outside)
         self.assertIsNone(self.run_hook())
+
+    def test_symlinked_companion_note_is_not_restored(self):
+        outside = self.root / "outside.md"
+        outside.write_text("PRIVATE")
+        state = self.state()
+        for name in ("progress.md", "project-map.md"):
+            with self.subTest(name):
+                note = state / name
+                original = note.read_text()
+                note.unlink()
+                note.symlink_to(outside)
+                self.assertIsNone(self.run_hook())
+                note.unlink()
+                note.write_text(original)
+                self.assertIsNotNone(self.run_hook())
 
     def test_symlinked_state_directory_is_not_read(self):
         state = self.state()

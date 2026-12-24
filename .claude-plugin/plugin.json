@@ -1,9 +1,16 @@
 {
-  "name": "vibe-wise",
-  "version": "0.1.44",
-  "description": "You build. AI writes. Learn how to build software while Claude writes the code.",
-  "author": { "name": "Noah Kim" },
-  "repository": "https://github.com/nykooi1/vibe-wise",
+  "name": "vibe-wise-adhd",
+  "version": "0.2.0",
+  "description": "Learn how your software works while Claude writes the code. Short replies, one question at a time, small working slices.",
+  "author": {
+    "name": "weskcode"
+  },
+  "repository": "https://github.com/weskcode/vibe-wise",
   "license": "MIT",
-  "keywords": ["learning", "architecture", "engineering"]
+  "keywords": [
+    "learning",
+    "adhd",
+    "architecture",
+    "engineering"
+  ]
 }

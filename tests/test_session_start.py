@@ -178,6 +178,13 @@ class SessionStartTests(unittest.TestCase):
         self.state(mode="paused")
         self.assertIsNone(self.run_hook(source="compact"))
 
+    def test_blocked_guide_has_a_fallback(self):
+        self.state()
+        context = self.context()
+        self.assertIn("If reading the guide is blocked", context)
+        self.assertIn("/vibe-wise-adhd:learn", context)
+        self.assertIn("Write no code until then, unless", context)
+
     def test_incomplete_onboarding_survives_restart(self):
         state = self.state()
         (state / "profile.md").write_text(

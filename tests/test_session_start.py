@@ -248,6 +248,21 @@ class SessionStartTests(unittest.TestCase):
         (state / "profile.md").symlink_to(outside)
         self.assertIsNone(self.run_hook())
 
+    def test_symlinked_companion_note_is_not_restored(self):
+        outside = self.root / "outside.md"
+        outside.write_text("PRIVATE")
+        state = self.state()
+        for name in ("progress.md", "project-map.md"):
+            with self.subTest(name):
+                note = state / name
+                original = note.read_text()
+                note.unlink()
+                note.symlink_to(outside)
+                self.assertIsNone(self.run_hook())
+                note.unlink()
+                note.write_text(original)
+                self.assertIsNotNone(self.run_hook())
+
     def test_symlinked_state_directory_is_not_read(self):
         state = self.state()
         alternate = self.root / "alternate"

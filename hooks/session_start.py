@@ -84,12 +84,15 @@ def restore(payload):
     # First-time onboarding happens through the Learn skill, not this hook.
     if not profile_is_active(state / "profile.md"):
         return None
+    # Claude's Read tool follows links silently, so check here instead of asking it to.
+    if any((state / name).is_symlink() for name in ("progress.md", "project-map.md")):
+        return None
 
     # Bootstrap from source files instead of emitting partial notes or an incomplete
     # topic index. Output size is independent of the amount of learning history.
     context = (
         "VibeWise is active for this project. Before responding or coding, use Read "
-        "to load the Learn guide and its referenced behavior instructions:\n"
+        "to load the Learn guide and the notes below in one parallel step:\n"
         f"{PLUGIN_ROOT / 'skills/learn/SKILL.md'}\n\n"
         f"State directory: {state}\n"
         "Read profile.md and project-map.md there. Search the entire progress.md "

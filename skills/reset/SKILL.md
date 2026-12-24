@@ -4,7 +4,7 @@ description: Back up this project's learning notes and restart onboarding after 
 disable-model-invocation: true
 ---
 
-# Reset VibeWise learning
+# Reset VibeWise ADHD learning
 
 Run this in the main conversation, only when explicitly invoked. This command
 resets profile, progress, pending checkpoints, and the saved project map. Source
@@ -21,7 +21,7 @@ If you are running in Codex rather than Claude Code, first read [codex.md](codex
    ```
 
    The helper uses Learn's project-boundary and legacy-state lookup. If it reports
-   no notes, explain there's nothing to reset and suggest `/vibe-wise:learn`.
+   no notes, explain there's nothing to reset and suggest `/vibe-wise-adhd:learn`.
    On any error, stop and explain; don't improvise deletion commands.
 
 2. Show the returned absolute project and state paths, which notes will reset,

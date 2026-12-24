@@ -1,14 +1,16 @@
 {
-  "name": "vibe-wise",
-  "owner": { "name": "Noah Kim" },
+  "name": "vibe-wise-adhd",
+  "owner": {
+    "name": "weskcode"
+  },
   "metadata": {
-    "description": "VibeWise: learn how to build while AI writes the code."
+    "description": "VibeWise ADHD: learn in small, working slices while AI writes the code."
   },
   "plugins": [
     {
-      "name": "vibe-wise",
+      "name": "vibe-wise-adhd",
       "source": "./",
-      "description": "Learn how to build software while Claude writes the code."
+      "description": "Learn how your software works while Claude writes the code. Short replies, one question at a time, small working slices."
     }
   ]
 }

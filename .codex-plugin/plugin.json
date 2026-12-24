@@ -1,25 +1,38 @@
 {
-  "name": "vibe-wise",
-  "version": "0.1.44",
-  "description": "You build. AI writes. Learn how to build software while Codex writes the code.",
-  "author": { "name": "Noah Kim" },
-  "homepage": "https://github.com/nykooi1/vibe-wise",
-  "repository": "https://github.com/nykooi1/vibe-wise",
+  "name": "vibe-wise-adhd",
+  "version": "0.2.0",
+  "description": "Learn how your software works while Codex writes the code. Short replies, one question at a time, small working slices.",
+  "author": {
+    "name": "weskcode"
+  },
+  "homepage": "https://github.com/weskcode/vibe-wise",
+  "repository": "https://github.com/weskcode/vibe-wise",
   "license": "MIT",
-  "keywords": ["learning", "architecture", "engineering"],
+  "keywords": [
+    "learning",
+    "adhd",
+    "architecture",
+    "engineering"
+  ],
   "skills": "./skills/",
   "hooks": {},
   "interface": {
-    "displayName": "VibeWise",
-    "shortDescription": "Learn to build software while Codex writes the code",
-    "longDescription": "VibeWise puts learning first. Codex asks for your approach, helps you examine tradeoffs, and explains unfamiliar concepts. You own the design and decide when it's ready; Codex writes the agreed code and explains what it changed.",
-    "developerName": "Noah Kim",
+    "displayName": "VibeWise ADHD",
+    "shortDescription": "Learn in small working slices while Codex codes",
+    "longDescription": "An ADHD-friendly fork of VibeWise by Noah Kim. Codex keeps replies short, asks one question at a time, and builds in small slices you can run. You make the decisions that matter; Codex writes the code and explains it.",
+    "developerName": "weskcode",
     "category": "Developer Tools",
-    "capabilities": ["Interactive", "Read", "Write"],
-    "websiteURL": "https://github.com/nykooi1/vibe-wise",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/weskcode/vibe-wise",
     "composerIcon": "./.claude-plugin/icon.svg",
     "logo": "./assets/vibewise-icon.png",
-    "defaultPrompt": ["$vibe-wise:learn"],
+    "defaultPrompt": [
+      "$vibe-wise-adhd:learn"
+    ],
     "screenshots": []
   }
 }
